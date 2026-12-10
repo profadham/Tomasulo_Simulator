@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.SimulatorController" stylesheets="@../css/style.css">
+    <top>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="24" styleClass="header">
+                <VBox spacing="3">
+                    <Label text="CSEN 702 · MICROPROCESSORS" styleClass="eyebrow"/>
+                    <Label text="MIPS64 Simulator" styleClass="title"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <VBox styleClass="metric"><Label text="CYCLE"/><Label fx:id="cycleLabel" text="0" styleClass="metric-value"/></VBox>
+                <VBox styleClass="metric"><Label text="FETCH PC"/><Label fx:id="pcLabel" text="0x0000" styleClass="metric-value"/></VBox>
+                <VBox styleClass="metric"><Label text="COMPLETED"/><Label fx:id="completedLabel" text="0" styleClass="metric-value"/></VBox>
+                <VBox styleClass="metric"><Label text="CPI"/><Label fx:id="cpiLabel" text="—" styleClass="metric-value"/></VBox>
+            </HBox>
+            <VBox spacing="10" styleClass="toolbar">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Button text="Open Assembly…" onAction="#openProgram"/>
+                    <Button fx:id="exampleButton" text="Load Example" onAction="#loadExample"/>
+                    <Button fx:id="settingsButton" text="Configuration…" onAction="#configure"/>
+                    <Label fx:id="programLabel" text="No program loaded" styleClass="program-name"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Mode" labelFor="${modeChoice}"/>
+                    <ComboBox fx:id="modeChoice" prefWidth="180"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Button fx:id="startButton" text="Start" onAction="#start"/>
+                    <Button fx:id="nextButton" text="Next Cycle" onAction="#nextCycle" styleClass="accent"/>
+                    <Button fx:id="runButton" text="Run" onAction="#run"/>
+                    <Button fx:id="pauseButton" text="Pause" onAction="#pause"/>
+                    <Button fx:id="resetButton" text="Reset" onAction="#reset"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="Auto-run speed" labelFor="${speedSlider}"/>
+                    <Slider fx:id="speedSlider" min="1" max="60" value="10" prefWidth="160"
+                            blockIncrement="1" accessibleText="Auto-run cycles per second"/>
+                    <Label fx:id="speedLabel" minWidth="68"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </top>
+    <center>
+        <TabPane fx:id="views" tabClosingPolicy="UNAVAILABLE">
+            <Tab fx:id="flowTab" text="Instruction flow">
+                <SplitPane dividerPositions="0.76">
+                    <VBox spacing="7" styleClass="panel">
+                        <Label text="Instruction timing" styleClass="section-title"/>
+                        <TableView fx:id="historyTable" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                    <SplitPane orientation="VERTICAL" dividerPositions="0.55">
+                        <VBox spacing="7" styleClass="panel">
+                            <Label text="Program listing" styleClass="section-title"/>
+                            <TableView fx:id="programTable" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                        <VBox spacing="7" styleClass="panel">
+                            <Label text="Instruction queue" styleClass="section-title"/>
+                            <TableView fx:id="queueTable" VBox.vgrow="ALWAYS"/>
+                        </VBox>
+                    </SplitPane>
+                </SplitPane>
+            </Tab>
+            <Tab fx:id="stationTab" text="Stations &amp; buffers">
+                <VBox spacing="8" styleClass="panel">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Reservation stations and memory buffers" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="cdbDetail" styleClass="mono"/>
+                    </HBox>
+                    <TableView fx:id="stationTable" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            <Tab fx:id="pipelineTab" text="Pipeline latches">
+                <VBox spacing="8" styleClass="panel">
+                    <Label text="IF/ID, ID/EX, EX/MEM and MEM/WB" styleClass="section-title"/>
+                    <TableView fx:id="pipelineTable" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+            <Tab text="Registers">
+                <SplitPane dividerPositions="0.5">
+                    <VBox spacing="7" styleClass="panel">
+                        <Label text="Integer register file" styleClass="section-title"/>
+                        <TableView fx:id="integerTable" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                    <VBox spacing="7" styleClass="panel">
+                        <Label text="Floating-point register file" styleClass="section-title"/>
+                        <TableView fx:id="fpTable" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </SplitPane>
+            </Tab>
+            <Tab text="Cache &amp; memory">
+                <VBox spacing="9" styleClass="panel">
+                    <Label fx:id="memoryStatus" styleClass="section-title"/>
+                    <TableView fx:id="cacheTable" VBox.vgrow="ALWAYS"/>
+                    <HBox alignment="CENTER_LEFT" spacing="8">
+                        <Label text="Backing memory address" labelFor="${memoryAddress}"/>
+                        <TextField fx:id="memoryAddress" text="0" prefColumnCount="9" onAction="#inspectMemory"/>
+                        <Label text="Bytes" labelFor="${memoryCount}"/>
+                        <Spinner fx:id="memoryCount" prefWidth="80"/>
+                        <Button text="Inspect" onAction="#inspectMemory"/>
+                    </HBox>
+                    <TextArea fx:id="memoryText" editable="false" prefRowCount="3" wrapText="true" styleClass="mono"/>
+                </VBox>
+            </Tab>
+            <Tab text="Branches">
+                <VBox spacing="9" styleClass="panel">
+                    <Label text="Two-bit predictor" styleClass="section-title"/>
+                    <Label fx:id="branchStatus" wrapText="true"/>
+                    <Label fx:id="branchResult" wrapText="true"/>
+                    <TableView fx:id="branchTable" VBox.vgrow="ALWAYS"/>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="status-bar">
+            <Label fx:id="statusLabel" wrapText="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="busLabel" styleClass="mono"/>
+        </HBox>
+    </bottom>
+</BorderPane>

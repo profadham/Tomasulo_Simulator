@@ -1,0 +1,39 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f5f7fb;
+    -fx-background-color: #f5f7fb;
+    -fx-accent: #2364cc;
+    -fx-focus-color: #2364cc;
+    -fx-faint-focus-color: #2364cc24;
+}
+.header { -fx-padding: 18 24; -fx-background-color: #17263c; }
+.header .label { -fx-text-fill: #f5f7fb; }
+.header .eyebrow, .header .metric .label { -fx-text-fill: #bacbe2; -fx-font-size: 11px; -fx-font-weight: bold; }
+.header .title { -fx-font-size: 27px; -fx-font-weight: bold; }
+.header .metric { -fx-min-width: 89px; -fx-spacing: 3; }
+.header .metric .metric-value { -fx-font-size: 21px; -fx-text-fill: #f5f7fb; }
+.toolbar { -fx-background-color: #ffffff; -fx-padding: 12 18; -fx-border-color: transparent transparent #d6dfea; }
+.program-name { -fx-padding: 0 0 0 8; -fx-text-fill: #3a536d; }
+.button, .combo-box { -fx-background-radius: 5px; -fx-padding: 6 11; }
+.button { -fx-font-weight: bold; }
+.accent { -fx-background-color: #2364cc; -fx-text-fill: white; }
+.accent:hover { -fx-background-color: #194eaa; }
+.tab-pane > .tab-header-area { -fx-padding: 9 18 0; }
+.tab-pane > .tab-header-area > .tab-header-background { -fx-background-color: #e8eef7; }
+.tab { -fx-padding: 6 13; }
+.tab:selected { -fx-background-color: #fff; }
+.panel { -fx-padding: 13 15; -fx-background-color: #ffffff; }
+.section-title { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #17263c; }
+.table-view { -fx-background-radius: 4; -fx-border-color: #dbe3ee; -fx-border-radius: 4; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #edf2f8; }
+.table-view .column-header .label { -fx-alignment: CENTER_LEFT; -fx-padding: 0 5; }
+.table-row-cell { -fx-cell-size: 28; }
+.table-row-cell.flushed:filled:not(:selected) { -fx-background-color: #fff0ee; }
+.table-row-cell.tentative:filled:not(:selected) { -fx-background-color: #fff6db; }
+.status-bar { -fx-padding: 8 18; -fx-background-color: #edf2f8; }
+.status-bar .label { -fx-text-fill: #324a64; }
+.mono { -fx-font-family: "Consolas", monospace; }
+.configuration { -fx-padding: 12 14; }
+.field-grid { -fx-padding: 4; }
+.error, .status-bar .error { -fx-text-fill: #a51f2d; }
